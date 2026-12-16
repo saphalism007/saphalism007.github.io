@@ -17,8 +17,8 @@
  * opened offline.
  */
 const PREFIX = "saphal-dictionary-";
-const CACHE = PREFIX + "2.0.1";
-const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
+const CACHE = PREFIX + "2.1.0";
+const SHELL = ["./","./index.html","./sd-assets/app-bcf68b156a.js","./sd-assets/app-9a35932613.css","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png"];
 
 /* True only for files that belong to the dictionary itself: the page at the
    root, anything under icons/, and root level files such as the manifest.
@@ -28,6 +28,9 @@ function ownsPath(pathname) {
   if (pathname === "/" || pathname === "/index.html") return true;
   const rest = pathname.slice(1);
   if (rest.startsWith("icons/")) return true;
+  /* The script and stylesheet of the hosted copy. The folder is named for this
+     app so a sibling project's own assets folder is never mistaken for ours. */
+  if (rest.startsWith("sd-assets/")) return true;
   /* A root level name with no dot, such as /saphal-music without its closing
      slash, is a sibling project's folder that GitHub is about to redirect.
      Claiming it would store that project's page as the dictionary. */
