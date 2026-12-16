@@ -17,8 +17,8 @@
  * opened offline.
  */
 const PREFIX = "saphal-dictionary-";
-const CACHE = PREFIX + "2.1.0";
-const SHELL = ["./","./index.html","./sd-assets/app-bcf68b156a.js","./sd-assets/app-9a35932613.css","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png"];
+const CACHE = PREFIX + "2.1.1";
+const SHELL = ["./","./index.html","./sd-assets/app-4abbbf47ff.js","./manifest.webmanifest","./icons/icon-192.png","./icons/icon-512.png"];
 
 /* True only for files that belong to the dictionary itself: the page at the
    root, anything under icons/, and root level files such as the manifest.
